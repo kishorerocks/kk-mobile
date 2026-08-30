@@ -1,0 +1,6 @@
+{
+  "name": "KK Store",
+  "description": "Quick commerce grocery delivery store with shopping cart, live order tracking, customer account, and admin management built with PHP 8+ and modern UI design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

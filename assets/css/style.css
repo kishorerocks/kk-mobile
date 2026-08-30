@@ -1,0 +1,1433 @@
+/* ==========================================================================
+   KK STORE - Vibrant Freshness Design System & Complete Bootstrap Theme
+   ========================================================================== */
+
+:root {
+    --color-primary: #006d35;
+    --color-primary-dark: #005328;
+    --color-primary-light: #27b461;
+    --color-primary-container: #27b461;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #003e1c;
+    --color-primary-fixed-dim: #5cdf86;
+    
+    --color-secondary: #555f71;
+    --color-secondary-container: #e8effe;
+    --color-on-secondary-container: #3c4858;
+    
+    --color-tertiary: #875200;
+    --color-tertiary-container: #df8a00;
+    --color-tertiary-light: #fff3e0;
+    --color-on-tertiary-container: #4e2d00;
+    
+    --color-background: #f7fafc;
+    --color-surface: #f7fafc;
+    --color-surface-bright: #f7fafc;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f1f4f6;
+    --color-surface-container: #ebeef0;
+    --color-surface-container-high: #e5e9eb;
+    --color-surface-container-highest: #e0e3e5;
+    
+    --color-on-surface: #181c1e;
+    --color-on-surface-variant: #4a5568;
+    --color-outline: #6d7b6d;
+    --color-outline-variant: #d5ded5;
+    
+    --color-error: #ba1a1a;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --radius-xl: 1.25rem;
+    --radius-full: 9999px;
+    
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.09);
+    --shadow-float: 0 10px 25px -5px rgba(0, 109, 53, 0.3), 0 8px 10px -6px rgba(0, 109, 53, 0.2);
+}
+
+/* Base & Typography */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover {
+    color: inherit;
+}
+
+/* Google Material Symbols */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+.material-symbols-outlined.fill-1,
+.material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.kk-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    background-color: var(--color-surface-container-lowest);
+    border-bottom: 1px solid var(--color-surface-container-highest);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.kk-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Delivery Location Button */
+.kk-location-btn {
+    background: transparent;
+    border: none;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease;
+}
+
+.kk-location-btn:hover {
+    background-color: var(--color-surface-container-low);
+}
+
+.kk-location-icon {
+    color: var(--color-primary);
+    font-size: 24px;
+}
+
+.kk-location-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.kk-location-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--color-on-surface-variant);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.kk-location-value {
+    font-size: 0.825rem;
+    font-weight: 800;
+    color: var(--color-on-surface);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    line-height: 1.2;
+}
+
+.kk-arrow-down {
+    font-size: 16px;
+    color: var(--color-on-surface-variant);
+}
+
+/* Brand Logo */
+.kk-brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.kk-brand-title {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    line-height: 1;
+}
+
+.kk-brand-leaf {
+    color: var(--color-primary-container);
+    font-size: 22px;
+}
+
+.kk-delivery-tag {
+    font-size: 0.625rem;
+    font-weight: 800;
+    color: #ffffff;
+    background-color: var(--color-primary);
+    padding: 0.1rem 0.45rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.06em;
+    margin-top: 0.15rem;
+}
+
+/* Nav Actions */
+.kk-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.kk-admin-link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background-color: rgba(0, 109, 53, 0.08);
+    border: 1px solid rgba(0, 109, 53, 0.2);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    transition: all 0.15s ease;
+}
+
+.kk-admin-link:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.kk-user-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-on-surface);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-full);
+    transition: background-color 0.15s ease;
+}
+
+.kk-user-btn:hover {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-primary);
+}
+
+.kk-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.kk-cart-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 800;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0, 109, 53, 0.25);
+}
+
+.kk-cart-btn:hover {
+    background-color: var(--color-primary-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.kk-cart-badge {
+    background-color: var(--color-tertiary-container);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-full);
+    min-width: 18px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Search Bar (Pill Shaped)
+   ========================================================================== */
+.kk-search-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1.25rem;
+}
+
+.kk-search-form {
+    position: relative;
+    width: 100%;
+}
+
+.kk-search-input {
+    width: 100%;
+    background-color: var(--color-surface-container-lowest);
+    border: 1.5px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-full);
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    font-size: 0.875rem;
+    color: var(--color-on-surface);
+    outline: none;
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.2s ease;
+}
+
+.kk-search-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 109, 53, 0.15);
+    background-color: #ffffff;
+}
+
+.kk-search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-on-surface-variant);
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.kk-search-clear {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-on-surface-variant);
+    cursor: pointer;
+    display: none;
+}
+
+/* Auto-suggest dropdown */
+.kk-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-hover);
+    z-index: 1050;
+    max-height: 380px;
+    overflow-y: auto;
+    display: none;
+}
+
+.kk-search-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--color-surface-container-low);
+    text-decoration: none;
+    color: var(--color-on-surface);
+    transition: background-color 0.15s ease;
+}
+
+.kk-search-dropdown-item:hover {
+    background-color: var(--color-surface-container-low);
+}
+
+.kk-search-dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.kk-search-item-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+}
+
+/* ==========================================================================
+   Hero Banner (Original Rich Stitch Look)
+   ========================================================================== */
+.kk-hero-banner {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 1.75rem;
+    min-height: 180px;
+    background: linear-gradient(135deg, #005328 0%, #006d35 45%, #27b461 100%);
+    box-shadow: 0 4px 14px rgba(0, 109, 53, 0.25);
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 1.75rem;
+    color: #ffffff;
+}
+
+.kk-hero-bg-art {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 260px;
+    height: 220px;
+    pointer-events: none;
+    opacity: 0.85;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.kk-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 65%;
+}
+
+.kk-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.kk-hero-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+}
+
+.kk-hero-subtitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0.85rem;
+    line-height: 1.35;
+}
+
+.kk-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #ffffff;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kk-hero-btn:hover {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Categories Section
+   ========================================================================== */
+.kk-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+}
+
+.kk-section-title {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--color-on-surface);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.kk-section-link {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.kk-section-link:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+.kk-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+@media (min-width: 640px) {
+    .kk-categories-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 1rem;
+    }
+}
+
+.kk-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.kk-category-card:hover {
+    transform: translateY(-2px);
+}
+
+.kk-category-icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-secondary-container);
+    border: 1px solid rgba(0, 109, 53, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-subtle);
+    transition: all 0.2s ease;
+}
+
+.kk-category-card:hover .kk-category-icon-circle {
+    background-color: #d1e4ff;
+    box-shadow: 0 4px 10px rgba(0, 109, 53, 0.15);
+    border-color: var(--color-primary);
+}
+
+.kk-category-icon {
+    font-size: 28px;
+    color: var(--color-primary);
+}
+
+.kk-category-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-on-surface);
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Today's Offers
+   ========================================================================== */
+.kk-offers-scroll {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.kk-offer-card {
+    min-width: 250px;
+    height: 130px;
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: var(--shadow-subtle);
+    flex-shrink: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kk-offer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.kk-offer-card.offer-amber {
+    background: linear-gradient(135deg, #df8a00 0%, #ffad33 100%);
+    color: #4e2d00;
+}
+
+.kk-offer-card.offer-blue {
+    background: linear-gradient(135deg, #d6e0f6 0%, #c4d4f2 100%);
+    color: #181c1e;
+}
+
+.kk-offer-card.offer-green {
+    background: linear-gradient(135deg, #27b461 0%, #5cdf86 100%);
+    color: #003e1c;
+}
+
+.kk-offer-tag {
+    font-size: 0.625rem;
+    font-weight: 900;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #ffffff;
+}
+
+.kk-offer-card.offer-amber .kk-offer-tag {
+    background-color: #4e2d00;
+    color: #ffad33;
+}
+
+.kk-offer-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.kk-offer-bg-img {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Product Cards (Original Rich Stitch Look)
+   ========================================================================== */
+.kk-product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 640px) {
+    .kk-product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .kk-product-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.15rem;
+    }
+}
+
+.kk-product-card {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    position: relative;
+}
+
+.kk-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-outline-variant);
+}
+
+.kk-product-badge {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 5;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kk-badge-bestseller {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.kk-badge-discount {
+    background-color: var(--color-tertiary-container);
+    color: #ffffff;
+}
+
+.kk-product-img-box {
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-md);
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+    text-decoration: none;
+}
+
+.kk-product-img {
+    max-height: 90px;
+    max-width: 90%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.kk-product-card:hover .kk-product-img {
+    transform: scale(1.06);
+}
+
+.kk-product-category-name {
+    font-size: 0.625rem;
+    font-weight: 700;
+    color: var(--color-on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.15rem;
+}
+
+.kk-product-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-on-surface);
+    line-height: 1.25;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-decoration: none;
+    min-height: 2rem;
+}
+
+.kk-product-title:hover {
+    color: var(--color-primary);
+}
+
+.kk-product-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-tertiary);
+    margin-bottom: 0.25rem;
+}
+
+.kk-product-unit {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--color-on-surface-variant);
+    margin-bottom: 0.5rem;
+}
+
+.kk-product-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.kk-product-pricing {
+    display: flex;
+    flex-direction: column;
+}
+
+.kk-price-current {
+    font-size: 0.925rem;
+    font-weight: 800;
+    color: var(--color-on-surface);
+    line-height: 1.1;
+}
+
+.kk-price-original {
+    font-size: 0.68rem;
+    color: var(--color-on-surface-variant);
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+/* ADD button & Stepper */
+.btn-add-item {
+    background-color: var(--color-surface-container-lowest);
+    border: 1.5px solid var(--color-primary);
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.2rem;
+    line-height: 1;
+}
+
+.btn-add-item:hover {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: 0 2px 6px rgba(0, 109, 53, 0.25);
+}
+
+.stepper-control {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: var(--radius-md);
+    height: 30px;
+    padding: 0 2px;
+    box-shadow: 0 2px 6px rgba(0, 109, 53, 0.25);
+}
+
+.stepper-btn {
+    width: 26px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.1s ease;
+    padding: 0;
+}
+
+.stepper-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.stepper-count {
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0 6px;
+    min-width: 1.4rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Floating Cart Bar
+   ========================================================================== */
+.floating-cart-bar {
+    position: fixed;
+    bottom: 74px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 500px;
+    padding: 0 1rem;
+    z-index: 1030;
+    animation: floatSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes floatSlideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.floating-cart-inner {
+    background: linear-gradient(135deg, #005328 0%, #006d35 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-float);
+}
+
+.floating-cart-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.floating-cart-count {
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.floating-cart-price {
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.floating-cart-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-full);
+    transition: background-color 0.15s ease;
+}
+
+.floating-cart-cta:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   Mobile Bottom Navigation
+   ========================================================================== */
+.kk-mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--color-surface-container-highest);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1040;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 768px) {
+    .kk-mobile-nav {
+        display: none;
+    }
+}
+
+.kk-mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--color-secondary);
+    font-size: 0.68rem;
+    font-weight: 600;
+    position: relative;
+    padding: 0.25rem 0.5rem;
+    transition: color 0.15s ease;
+}
+
+.kk-mobile-nav-item.active {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+.kk-mobile-nav-icon {
+    font-size: 22px;
+    margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   Cart & Checkout Screens
+   ========================================================================== */
+.kk-card {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 1.25rem;
+}
+
+.kk-card-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-on-surface);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-surface-container-highest);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-surface-container-low);
+}
+
+.cart-item-row:last-child {
+    border-bottom: none;
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    background-color: var(--color-surface-container-low);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.cart-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-title {
+    font-size: 0.825rem;
+    font-weight: 700;
+    color: var(--color-on-surface);
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.cart-item-unit {
+    font-size: 0.7rem;
+    color: var(--color-on-surface-variant);
+    margin-bottom: 0.2rem;
+}
+
+.cart-item-price {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+/* Tip selection pills */
+.tip-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.tip-btn {
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-outline-variant);
+    color: var(--color-on-surface);
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tip-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.tip-btn.active-tip {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 109, 53, 0.25);
+}
+
+/* Bill Summary Rows */
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.825rem;
+    color: var(--color-on-surface-variant);
+    margin-bottom: 0.5rem;
+}
+
+.bill-row.discount {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.bill-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--color-on-surface);
+    padding-top: 0.75rem;
+    border-top: 1.5px dashed var(--color-surface-container-highest);
+    margin-top: 0.75rem;
+}
+
+/* Payment Method radio cards */
+.payment-card {
+    border: 1.5px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.payment-card:hover {
+    border-color: var(--color-primary-light);
+    background-color: var(--color-surface-container-low);
+}
+
+.payment-card.selected {
+    border-color: var(--color-primary);
+    background-color: rgba(0, 109, 53, 0.04);
+}
+
+/* ==========================================================================
+   Order Tracking Screen
+   ========================================================================== */
+.track-map-wrapper {
+    position: relative;
+    height: 240px;
+    background-color: #e5e9eb;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-subtle);
+}
+
+.track-map-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-rider-marker {
+    position: absolute;
+    top: 50%;
+    left: 48%;
+    transform: translate(-50%, -50%);
+    background-color: #ffffff;
+    border-radius: 50%;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    animation: riderBounce 2s infinite ease-in-out;
+}
+
+@keyframes riderBounce {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -60%) scale(1.05); }
+}
+
+.track-rider-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.track-eta-card {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--color-surface-container-highest);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -30px;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 1.5rem;
+}
+
+.track-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.track-timeline::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background-color: var(--color-surface-container-highest);
+}
+
+.track-step {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.track-step:last-child {
+    margin-bottom: 0;
+}
+
+.track-step-dot {
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--color-surface-container-high);
+    color: var(--color-on-surface-variant);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 2;
+}
+
+.track-step.completed .track-step-dot {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.track-step.active .track-step-dot {
+    background-color: var(--color-primary-container);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(39, 180, 97, 0.25);
+}
+
+.track-step-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--color-on-surface);
+    margin-bottom: 0.15rem;
+}
+
+.track-step-time {
+    font-size: 0.725rem;
+    color: var(--color-on-surface-variant);
+}
+
+/* ==========================================================================
+   Admin Panel Styles
+   ========================================================================== */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-surface);
+}
+
+.admin-sidebar {
+    width: 260px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--color-surface-container-highest);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+}
+
+.admin-sidebar-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--color-surface-container-highest);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.admin-nav {
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-on-surface-variant);
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.admin-nav-item:hover {
+    background-color: var(--color-surface-container-low);
+    color: var(--color-primary);
+}
+
+.admin-nav-item.active {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.admin-header {
+    height: 60px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-surface-container-highest);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.admin-stat-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-surface-container-highest);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.toast-message {
+    pointer-events: auto;
+    background-color: #181c1e;
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.825rem;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: toastSlide 0.25s ease-out;
+}
+
+.toast-message.success {
+    background-color: var(--color-primary);
+}
+
+.toast-message.error {
+    background-color: var(--color-error);
+}
+
+@keyframes toastSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
