@@ -28,7 +28,7 @@ $currentLocation = $_SESSION['delivery_location'] ?? DEFAULT_LOCATION;
     <script>
         window.KK_CONFIG = {
             baseUrl: "<?= BASE_URL ?>",
-            currency: "<?= CURRENCY_SYMBOL ?>"
+            currency: "<?= STORE_CURRENCY ?>"
         };
     </script>
 </head>

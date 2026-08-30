@@ -1,10 +1,13 @@
 <?php
+/**
+ * KK STORE - User Account & Profile Settings
+ */
 require_once __DIR__ . '/functions.php';
 
 // Handle logout
 if (isset($_GET['action']) && $_GET['action'] === 'logout') {
     unset($_SESSION['user_id']);
-    set_flash('success', 'Logged out successfully');
+    set_flash('success', 'Logged out successfully.');
     header('Location: ' . base_url('login.php'));
     exit;
 }
@@ -24,86 +27,97 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     try {
         $stmt = db()->prepare("UPDATE users SET name = ?, phone = ?, address = ? WHERE id = ?");
         $stmt->execute([$name, $phone, $address, $user['id']]);
-        set_flash('success', 'Profile updated successfully');
+        set_flash('success', 'Profile updated successfully!');
         $user = get_logged_in_user();
     } catch (PDOException $e) {
-        set_flash('error', 'Error updating profile');
+        set_flash('error', 'Error updating profile.');
     }
 }
 
-$pageTitle = 'My Account';
+$pageTitle = 'My Account - KK Store';
 require_once __DIR__ . '/header.php';
 require_once __DIR__ . '/navbar.php';
 
 $orders = get_user_orders((int)$user['id']);
 ?>
 
-<main class="pt-20 px-4 max-w-2xl mx-auto mb-16 space-y-6">
-    <!-- User Profile Card -->
-    <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm border border-surface-container-highest flex items-center justify-between">
-        <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-full bg-primary-container text-on-primary-container font-black text-xl flex items-center justify-center">
-                <?= strtoupper(substr($user['name'], 0, 1)) ?>
-            </div>
-            <div>
-                <h1 class="text-base font-bold text-on-surface"><?= htmlspecialchars($user['name']) ?></h1>
-                <p class="text-xs text-on-surface-variant"><?= htmlspecialchars($user['email']) ?></p>
-                <p class="text-xs text-on-surface-variant font-medium"><?= htmlspecialchars($user['phone'] ?: 'No phone added') ?></p>
+<main class="container-xl px-3 px-md-4 py-4" style="min-height: 80vh;">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="<?= base_url('index.php') ?>" class="text-decoration-none text-muted">Home</a></li>
+            <li class="breadcrumb-item active text-dark fw-bold" aria-current="page">My Account</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Left Column: User Summary & Shortcuts -->
+        <div class="col-12 col-md-4">
+            <!-- Profile Info Box -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-center mb-4">
+                <div class="bg-success text-white rounded-circle mx-auto p-3 d-flex align-items-center justify-content-center mb-3 shadow" style="width: 72px; height: 72px; font-size: 1.75rem; background-color: var(--color-primary) !important;">
+                    <?= strtoupper(substr($user['name'], 0, 1)) ?>
+                </div>
+                <h4 class="fw-black text-dark mb-1"><?= htmlspecialchars($user['name']) ?></h4>
+                <p class="text-muted small mb-3"><?= htmlspecialchars($user['email']) ?></p>
+                <div class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold small mb-4">
+                    KK Store Verified Member
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="<?= base_url('orders.php') ?>" class="btn btn-light border text-dark fw-bold rounded-pill py-2 d-flex align-items-center justify-content-center gap-2">
+                        <span class="material-symbols-outlined fs-5">receipt_long</span>
+                        <span>My Orders (<?= count($orders) ?>)</span>
+                    </a>
+                    <a href="<?= base_url('admin/dashboard.php') ?>" class="btn btn-outline-warning text-dark fw-bold rounded-pill py-2 d-flex align-items-center justify-content-center gap-2">
+                        <span class="material-symbols-outlined fs-5 text-warning-emphasis">admin_panel_settings</span>
+                        <span>Store Admin Portal</span>
+                    </a>
+                    <a href="<?= base_url('account.php?action=logout') ?>" class="btn btn-outline-danger fw-bold rounded-pill py-2 d-flex align-items-center justify-content-center gap-2 mt-2">
+                        <span class="material-symbols-outlined fs-5">logout</span>
+                        <span>Sign Out</span>
+                    </a>
+                </div>
             </div>
         </div>
-        <a href="<?= base_url('account.php?action=logout') ?>" class="text-xs text-error font-bold border border-error/30 hover:bg-error-container px-3 py-1.5 rounded-lg transition-colors">
-            Logout
-        </a>
-    </div>
 
-    <!-- Quick Navigation Options -->
-    <div class="grid grid-cols-2 gap-3">
-        <a href="<?= base_url('orders.php') ?>" class="bg-surface-container-lowest rounded-2xl p-4 border border-surface-container-highest shadow-sm flex items-center gap-3 hover:bg-surface-container-low transition-colors">
-            <div class="w-10 h-10 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
-                <span class="material-symbols-outlined text-xl">receipt_long</span>
-            </div>
-            <div>
-                <h3 class="font-bold text-xs text-on-surface">My Orders</h3>
-                <p class="text-[11px] text-on-surface-variant"><?= count($orders) ?> Orders placed</p>
-            </div>
-        </a>
+        <!-- Right Column: Profile Edit & Address Settings -->
+        <div class="col-12 col-md-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <h4 class="fw-black text-dark mb-1">Account & Delivery Settings</h4>
+                <p class="text-muted small mb-4">Update your contact details and default doorstep delivery address.</p>
 
-        <a href="<?= base_url('admin/login.php') ?>" class="bg-surface-container-lowest rounded-2xl p-4 border border-surface-container-highest shadow-sm flex items-center gap-3 hover:bg-surface-container-low transition-colors">
-            <div class="w-10 h-10 rounded-full bg-secondary-container text-secondary flex items-center justify-center">
-                <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
-            </div>
-            <div>
-                <h3 class="font-bold text-xs text-on-surface">Store Admin</h3>
-                <p class="text-[11px] text-on-surface-variant">Dashboard & Orders</p>
-            </div>
-        </a>
-    </div>
+                <form method="POST" action="<?= base_url('account.php') ?>" class="row g-3">
+                    <input type="hidden" name="action" value="update_profile">
 
-    <!-- Edit Profile Form -->
-    <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm border border-surface-container-highest">
-        <h2 class="font-bold text-sm text-on-surface mb-4">Edit Profile & Delivery Address</h2>
-        <form method="POST" action="<?= base_url('account.php') ?>" class="space-y-4">
-            <input type="hidden" name="action" value="update_profile">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-bold text-dark">Full Name</label>
+                        <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" required class="form-control rounded-3 py-2">
+                    </div>
 
-            <div>
-                <label class="block text-xs font-bold text-on-surface-variant mb-1">Full Name</label>
-                <input type="text" name="name" value="<?= htmlspecialchars($user['name']) ?>" required class="w-full bg-surface rounded-xl border border-surface-container-highest px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-bold text-dark">Phone Number</label>
+                        <input type="tel" name="phone" value="<?= htmlspecialchars($user['phone'] ?? '') ?>" class="form-control rounded-3 py-2" placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-bold text-dark">Email Address (Read-Only)</label>
+                        <input type="email" value="<?= htmlspecialchars($user['email']) ?>" readonly disabled class="form-control bg-light rounded-3 py-2 text-muted">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-bold text-dark">Default Delivery Address</label>
+                        <textarea name="address" rows="3" class="form-control rounded-3 py-2" placeholder="House/Flat No, Apartment, Street, Landmark, Pincode"><?= htmlspecialchars($user['address'] ?? '') ?></textarea>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-success fw-bold px-4 py-2.5 rounded-pill shadow-sm" style="background-color: var(--color-primary); border-color: var(--color-primary);">
+                            Save Profile Changes
+                        </button>
+                    </div>
+                </form>
             </div>
-
-            <div>
-                <label class="block text-xs font-bold text-on-surface-variant mb-1">Phone Number</label>
-                <input type="tel" name="phone" value="<?= htmlspecialchars($user['phone'] ?? '') ?>" class="w-full bg-surface rounded-xl border border-surface-container-highest px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary">
-            </div>
-
-            <div>
-                <label class="block text-xs font-bold text-on-surface-variant mb-1">Default Delivery Address</label>
-                <textarea name="address" rows="2" class="w-full bg-surface rounded-xl border border-surface-container-highest px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary"><?= htmlspecialchars($user['address'] ?? '') ?></textarea>
-            </div>
-
-            <button type="submit" class="w-full bg-primary text-on-primary font-bold text-xs py-3 rounded-xl hover:bg-surface-tint transition-colors">
-                Save Changes
-            </button>
-        </form>
+        </div>
     </div>
 </main>
 

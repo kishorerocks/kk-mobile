@@ -1,4 +1,7 @@
 <?php
+/**
+ * KK STORE - User Login Page
+ */
 require_once __DIR__ . '/functions.php';
 
 if (is_logged_in()) {
@@ -25,58 +28,60 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ' . $target);
             exit;
         } else {
-            $error = 'Invalid email or password';
+            $error = 'Invalid email or password. Please check your credentials.';
         }
     } else {
-        $error = 'Please fill in all fields';
+        $error = 'Please fill in all required fields.';
     }
 }
 
-$pageTitle = 'Login';
+$pageTitle = 'Sign In - KK Store';
 require_once __DIR__ . '/header.php';
 require_once __DIR__ . '/navbar.php';
 ?>
 
-<main class="pt-24 px-4 max-w-sm mx-auto mb-16">
-    <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container-highest">
-        <div class="text-center mb-6">
-            <span class="material-symbols-outlined text-primary text-4xl mb-1 font-bold">eco</span>
-            <h1 class="text-xl font-black text-on-surface">Welcome Back</h1>
-            <p class="text-xs text-on-surface-variant mt-1">Sign in to your KK Store account</p>
+<main class="container-xl px-3 py-5" style="min-height: 80vh;">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mx-auto" style="max-width: 440px;">
+        <div class="text-center mb-4">
+            <div class="bg-success text-white rounded-3 mx-auto p-2.5 d-flex align-items-center justify-content-center mb-2" style="width: 52px; height: 52px; background-color: var(--color-primary) !important;">
+                <span class="material-symbols-outlined fs-2">eco</span>
+            </div>
+            <h3 class="fw-black text-dark mb-1">Welcome Back</h3>
+            <p class="text-muted small">Sign in to your KK Store account for fast checkout</p>
         </div>
 
         <?php if ($error): ?>
-            <div class="bg-error-container text-on-error-container text-xs p-3 rounded-xl mb-4 font-semibold flex items-center gap-2">
-                <span class="material-symbols-outlined text-base">error</span>
-                <?= htmlspecialchars($error) ?>
+            <div class="alert alert-danger small rounded-3 py-2 px-3 mb-3 d-flex align-items-center gap-2">
+                <span class="material-symbols-outlined fs-5">error</span>
+                <span><?= htmlspecialchars($error) ?></span>
             </div>
         <?php endif; ?>
 
-        <form method="POST" action="<?= base_url('login.php' . ($redirect ? '?redirect=' . urlencode($redirect) : '')) ?>" class="space-y-4">
+        <form method="POST" action="<?= base_url('login.php' . ($redirect ? '?redirect=' . urlencode($redirect) : '')) ?>" class="d-flex flex-column gap-3">
             <div>
-                <label class="block text-xs font-bold text-on-surface-variant mb-1">Email Address</label>
-                <input type="email" name="email" id="login-email" value="user@example.com" required class="w-full bg-surface rounded-xl border border-surface-container-highest px-3.5 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+                <label class="form-label small fw-bold text-dark mb-1">Email Address</label>
+                <input type="email" name="email" id="login-email" value="user@example.com" required class="form-control rounded-3 py-2">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-on-surface-variant mb-1">Password</label>
-                <input type="password" name="password" id="login-password" value="user123" required class="w-full bg-surface rounded-xl border border-surface-container-highest px-3.5 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+                <label class="form-label small fw-bold text-dark mb-1">Password</label>
+                <input type="password" name="password" id="login-password" value="user123" required class="form-control rounded-3 py-2">
             </div>
 
-            <button type="submit" class="w-full bg-primary hover:bg-surface-tint text-on-primary font-bold text-xs py-3.5 rounded-xl transition-all shadow-md mt-2">
+            <button type="submit" class="btn btn-success fw-bold py-2.5 rounded-pill shadow-sm mt-2 text-white" style="background-color: var(--color-primary); border-color: var(--color-primary);">
                 Sign In
             </button>
         </form>
 
-        <div class="mt-6 pt-4 border-t border-surface-container-highest text-center text-xs text-on-surface-variant">
+        <div class="text-center mt-4 pt-3 border-top small text-muted">
             Don't have an account? 
-            <a href="<?= base_url('register.php') ?>" class="text-primary font-bold hover:underline">Register now</a>
+            <a href="<?= base_url('register.php') ?>" class="text-success fw-bold text-decoration-none">Register now</a>
         </div>
 
-        <div class="mt-4 p-3 bg-secondary-container/40 rounded-xl text-[11px] text-on-surface-variant">
-            <span class="font-bold text-on-surface">Quick Test User:</span><br>
-            Email: <code class="text-primary font-semibold">user@example.com</code><br>
-            Password: <code class="text-primary font-semibold">user123</code>
+        <div class="mt-4 p-3 bg-light rounded-3 small text-muted">
+            <strong class="text-dark">Quick Test Account:</strong><br>
+            Email: <code class="text-success fw-bold">user@example.com</code><br>
+            Password: <code class="text-success fw-bold">user123</code>
         </div>
     </div>
 </main>

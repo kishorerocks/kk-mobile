@@ -27,10 +27,11 @@ function asset_url(string $path = ''): string {
  */
 function format_currency(float|int|string $amount): string {
     $num = (float)$amount;
+    $symbol = defined('STORE_CURRENCY') ? STORE_CURRENCY : '₹';
     if (floor($num) == $num) {
-        return CURRENCY_SYMBOL . number_format($num, 0);
+        return $symbol . number_format($num, 0);
     }
-    return CURRENCY_SYMBOL . number_format($num, 2);
+    return $symbol . number_format($num, 2);
 }
 
 /**
@@ -184,18 +185,26 @@ function get_product_by_slug(string $slug): ?array {
     }
 }
 
-function get_bestsellers(int $limit = 6): array {
+function get_bestsellers(int $limit = 8): array {
     return get_products(null, true, $limit);
+}
+
+function get_popular_products(int $limit = 8): array {
+    return get_products(null, null, $limit, null, 'default');
+}
+
+function get_fresh_products(int $limit = 8): array {
+    return get_products(2, null, $limit); // Fruits & Veg category
 }
 
 function get_today_offers(): array {
     try {
         $stmt = db()->query("
-            SELECT p.*, c.name as category_name 
+            SELECT p.*, c.name as category_name, c.slug as category_slug 
             FROM products p 
             JOIN categories c ON p.category_id = c.id 
-            WHERE p.status = 1 AND p.is_offer = 1 
-            ORDER BY p.id ASC
+            WHERE p.status = 1 AND (p.is_offer = 1 OR p.discount_percent > 0)
+            ORDER BY p.discount_percent DESC, p.id ASC
         ");
         return $stmt->fetchAll();
     } catch (PDOException $e) {

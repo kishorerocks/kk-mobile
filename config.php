@@ -23,7 +23,8 @@ define('DB_CHARSET', 'utf8mb4');
 // Store Settings
 define('STORE_NAME', 'KK Store');
 define('STORE_TAGLINE', 'Fresh groceries. Delivered in minutes.');
-define('CURRENCY_SYMBOL', '₹');
+define('CURRENCY', '₹');
+define('STORE_CURRENCY', '₹');
 define('DEFAULT_DELIVERY_FEE', 20);
 define('FREE_DELIVERY_THRESHOLD', 500);
 define('DEFAULT_LOCATION', 'Marathahalli');

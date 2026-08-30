@@ -41,19 +41,56 @@ switch ($action) {
         break;
 
     case 'search':
-        $query = trim($_GET['q'] ?? '');
+    case 'search_products':
+        $query = trim($_GET['q'] ?? $_GET['query'] ?? '');
         $products = get_products(null, null, 8, $query);
         $formatted = array_map(function($p) {
+            $origPrice = !empty($p['original_price']) ? (float)$p['original_price'] : ($p['price'] * 1.15);
             return [
                 'id' => $p['id'],
                 'name' => $p['name'],
+                'category_name' => $p['category_name'] ?? '',
                 'unit' => $p['unit'],
+                'price' => (float)$p['price'],
                 'price_formatted' => format_currency($p['price']),
+                'original_price_formatted' => format_currency($origPrice),
+                'discount_percent' => (int)($p['discount_percent'] ?? 0),
                 'image_url' => $p['image_url'],
                 'url' => base_url('product.php?id=' . $p['id'])
             ];
         }, $products);
-        echo json_encode(['success' => true, 'products' => $formatted]);
+        echo json_encode(['success' => true, 'products' => $formatted, 'data' => $formatted]);
+        break;
+
+    case 'quick_view':
+        $productId = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
+        $p = get_product_by_id($productId);
+        if ($p) {
+            $origPrice = !empty($p['original_price']) ? (float)$p['original_price'] : ($p['price'] * 1.15);
+            $qty = get_cart_item_qty($productId);
+            echo json_encode([
+                'success' => true,
+                'product' => [
+                    'id' => $p['id'],
+                    'name' => $p['name'],
+                    'category_name' => $p['category_name'],
+                    'category_slug' => $p['category_slug'] ?? '',
+                    'unit' => $p['unit'],
+                    'price' => (float)$p['price'],
+                    'price_formatted' => format_currency($p['price']),
+                    'original_price' => $origPrice,
+                    'original_price_formatted' => format_currency($origPrice),
+                    'discount_percent' => (int)($p['discount_percent'] ?? round((($origPrice - $p['price']) / $origPrice) * 100)),
+                    'stock' => (int)$p['stock'],
+                    'image_url' => $p['image_url'],
+                    'description' => $p['description'] ?: 'Fresh and premium quality grocery product sourced directly from certified farms and trusted suppliers.',
+                    'url' => base_url('product.php?id=' . $p['id']),
+                    'cart_qty' => $qty
+                ]
+            ]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Product not found']);
+        }
         break;
 
     case 'cart_summary':
